@@ -12,8 +12,6 @@ export interface Volunteer {
   id: string;
   name: string;
   event_id: string;
-  year: number;
-  role: string;
   description: string;
   certificate_image: string;
   created_at?: string;

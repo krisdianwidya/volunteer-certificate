@@ -21,7 +21,7 @@ export function useGoogleDrive() {
         await googleDriveService.initialize(GOOGLE_DRIVE_CONFIG);
         setIsInitialized(true);
       } catch (err) {
-        setError(err instanceof Error ? err : new Error('Failed to initialize Google Drive'));
+        setError(err instanceof Error ? err : new Error('Gagal memulai Google Drive'));
       } finally {
         setIsLoading(false);
       }
@@ -38,7 +38,7 @@ export function useGoogleDrive() {
       const fileUrl = await googleDriveService.uploadFile(file);
       return fileUrl;
     } catch (err) {
-      setError(err instanceof Error ? err : new Error('Failed to upload file'));
+      setError(err instanceof Error ? err : new Error('Gagal mengunggah berkas'));
       throw err;
     } finally {
       setIsLoading(false);

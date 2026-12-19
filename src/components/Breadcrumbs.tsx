@@ -15,13 +15,13 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center py-4 text-sm text-gray-600">
+    <div className="mb-6 flex items-center rounded-xl border border-slate-200/70 bg-white px-4 py-3 text-sm text-slate-500 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
       <button 
         onClick={() => navigate('/')}
-        className="flex items-center hover:text-emerald-600 transition-colors"
+        className="flex items-center font-semibold transition-colors hover:text-emerald-700"
       >
         <Home size={16} className="mr-1" />
-        <span>Home</span>
+        <span>Beranda</span>
       </button>
       
       {items.map((item, index) => (

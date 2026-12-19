@@ -18,7 +18,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadComplete, onUploadError
       const fileUrl = await uploadFile(file);
       onUploadComplete(fileUrl);
     } catch (err) {
-      onUploadError(err instanceof Error ? err : new Error('Upload failed'));
+      onUploadError(err instanceof Error ? err : new Error('Unggah gagal'));
     }
   }, [uploadFile, onUploadComplete, onUploadError]);
 
@@ -31,10 +31,10 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadComplete, onUploadError
         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         disabled={isLoading}
       />
-      <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-emerald-500 transition-colors">
-        <Upload className="mx-auto h-12 w-12 text-gray-400" />
-        <p className="mt-2 text-sm text-gray-600">
-          {isLoading ? 'Uploading...' : 'Click or drag file to upload certificate'}
+      <div className="rounded-2xl border-2 border-dashed border-slate-200 p-6 text-center transition-colors hover:border-emerald-400 hover:bg-emerald-50/30">
+        <Upload className="mx-auto h-10 w-10 text-slate-400" />
+        <p className="mt-3 text-sm font-medium text-slate-600">
+          {isLoading ? 'Mengunggah...' : 'Klik atau seret berkas untuk mengunggah sertifikat'}
         </p>
         {error && <p className="mt-2 text-sm text-red-600">{error.message}</p>}
       </div>

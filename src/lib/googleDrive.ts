@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { supabase } from "./supabase";
 
 interface GoogleDriveConfig {
   clientId: string;
@@ -25,11 +25,11 @@ class GoogleDriveService {
     if (this.initialized) return;
 
     this.config = config;
-    
+
     // Load the Google API client library
     await new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://apis.google.com/js/api.js';
+      const script = document.createElement("script");
+      script.src = "https://apis.google.com/js/api.js";
       script.onload = resolve;
       script.onerror = reject;
       document.body.appendChild(script);
@@ -37,7 +37,7 @@ class GoogleDriveService {
 
     // Initialize the Google API client
     await new Promise<void>((resolve, reject) => {
-      window.gapi.load('client:auth2', async () => {
+      window.gapi.load("client:auth2", async () => {
         try {
           await window.gapi.client.init({
             apiKey: this.config?.apiKey,
@@ -56,20 +56,20 @@ class GoogleDriveService {
 
   async uploadFile(file: File, folderId?: string): Promise<string> {
     if (!this.initialized) {
-      throw new Error('Google Drive service not initialized');
+      throw new Error("Layanan Google Drive belum siap");
     }
 
     try {
       // Create a new folder if folderId is not provided
       if (!folderId) {
         const folderMetadata = {
-          name: 'Volunteer Certificates',
-          mimeType: 'application/vnd.google-apps.folder',
+          name: "Sertifikat Volunteer",
+          mimeType: "application/vnd.google-apps.folder",
         };
 
         const folder = await window.gapi.client.drive.files.create({
           resource: folderMetadata,
-          fields: 'id',
+          fields: "id",
         });
 
         folderId = folder.result.id;
@@ -89,33 +89,35 @@ class GoogleDriveService {
           mimeType: file.type,
           body: file,
         },
-        fields: 'id, webViewLink',
+        fields: "id, webViewLink",
       });
 
       // Return the web view link of the uploaded file
       return response.result.webViewLink;
     } catch (error) {
-      console.error('Error uploading file to Google Drive:', error);
+      console.error("Gagal mengunggah berkas ke Google Drive:", error);
       throw error;
     }
   }
 
-  async listFiles(folderId?: string): Promise<Array<{ id: string; name: string; webViewLink: string }>> {
+  async listFiles(
+    folderId?: string,
+  ): Promise<Array<{ id: string; name: string; webViewLink: string }>> {
     if (!this.initialized) {
-      throw new Error('Google Drive service not initialized');
+      throw new Error("Layanan Google Drive belum siap");
     }
 
     try {
-      const query = folderId ? `'${folderId}' in parents` : 'trashed = false';
+      const query = folderId ? `'${folderId}' in parents` : "trashed = false";
       const response = await window.gapi.client.drive.files.list({
         q: query,
-        fields: 'files(id, name, webViewLink)',
-        spaces: 'drive',
+        fields: "files(id, name, webViewLink)",
+        spaces: "drive",
       });
 
       return response.result.files;
     } catch (error) {
-      console.error('Error listing files from Google Drive:', error);
+      console.error("Gagal mengambil daftar berkas dari Google Drive:", error);
       throw error;
     }
   }

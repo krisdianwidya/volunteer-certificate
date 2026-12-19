@@ -1,16 +1,15 @@
-import React from 'react';
+import React from "react";
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-800 text-white py-6 mt-auto">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0">
-            <p>&copy; {currentYear} E-Sertifikat GKJW Kertorejo</p>
-          </div>
-        </div>
+    <footer className="mt-auto border-t border-slate-200 bg-white">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-slate-500 md:flex-row md:px-6">
+        <p>&copy; {currentYear} E-Sertifikat GKJW Kertorejo</p>
+        <p className="font-medium text-slate-400">
+          Catatan pelayanan & apresiasi volunteer
+        </p>
       </div>
     </footer>
   );

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { Download, FileImage } from "lucide-react";
 
 type Volunteer = {
   id: string;
   name: string;
-  year: number;
-  role: string;
   description: string;
   certificate_image: string | null;
 };
@@ -27,12 +26,12 @@ export default function VolunteerDetail() {
 
       const { data, error } = await supabase
         .from("volunteers")
-        .select("id, name, year, role, description, certificate_image")
+        .select("id, name, description, certificate_image")
         .eq("id", id)
         .single();
 
       if (error) {
-        setError("Volunteer not found");
+        setError("Volunteer tidak ditemukan");
         setVolunteer(null);
       } else {
         setVolunteer(data);
@@ -46,18 +45,21 @@ export default function VolunteerDetail() {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
-        <p className="text-gray-500">Loading volunteer details...</p>
+      <div className="flex min-h-[70vh] items-center justify-center">
+        <p className="text-sm text-slate-500">Memuat detail volunteer...</p>
       </div>
     );
   }
 
   if (error || !volunteer) {
     return (
-      <div className="flex flex-col justify-center items-center min-h-screen">
-        <p className="text-red-500 mb-4">{error}</p>
-        <Link to="/" className="text-blue-600 underline">
-          Back to Home
+      <div className="flex min-h-[70vh] flex-col items-center justify-center px-4">
+        <p className="mb-4 text-sm font-medium text-red-600">{error}</p>
+        <Link
+          to="/"
+          className="text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+        >
+          Kembali ke Beranda
         </Link>
       </div>
     );
@@ -82,72 +84,60 @@ export default function VolunteerDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4">
-      <div className="max-w-4xl mx-auto bg-white shadow-lg rounded-xl overflow-hidden">
+    <div className="min-h-[70vh] px-4 py-10 md:px-6">
+      <div className="mx-auto max-w-5xl surface-card overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-green-500 to-lime-600 p-6">
+        <div className="bg-gradient-to-r from-emerald-700 to-emerald-500 p-6 md:p-8">
           <h1 className="text-2xl md:text-3xl font-bold text-white">
             {volunteer.name}
           </h1>
-          <p className="text-blue-100 mt-1">
-            {volunteer.role} • {volunteer.year}
-          </p>
         </div>
 
-        {/* Content */}
-        <div className="p-6 grid md:grid-cols-2 gap-6">
-          {/* Certificate Preview */}
+        {/* Konten */}
+        <div className="grid gap-8 p-6 md:grid-cols-[1.15fr_0.85fr] md:p-8">
+          {/* Pratinjau Sertifikat */}
           <div className="flex flex-col">
-            <h2 className="font-semibold text-gray-700 mb-3">
-              Certificate Preview
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+              Pratinjau Sertifikat
             </h2>
 
             {volunteer.certificate_image ? (
               <img
                 src={volunteer.certificate_image}
-                alt="Certificate"
-                className="rounded-lg border shadow-sm object-contain"
+                alt="Sertifikat"
+                className="max-h-[520px] w-full rounded-xl border border-slate-200 bg-slate-50 object-contain shadow-sm"
               />
             ) : (
-              <div className="flex items-center justify-center h-64 bg-gray-100 rounded-lg text-gray-400">
-                No certificate image
+              <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-200 bg-slate-50 text-slate-400">
+                <FileImage size={28} />
+                <span className="text-sm">
+                  Gambar sertifikat tidak tersedia
+                </span>
               </div>
             )}
 
             {volunteer.certificate_image && (
-              <button
-                onClick={handleDownload}
-                className="mt-4 inline-flex justify-center items-center gap-2 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition"
-              >
-                ⬇ Download Sertifikat
+              <button onClick={handleDownload} className="primary-button mt-4">
+                <Download size={17} />
+                Unduh Sertifikat
               </button>
             )}
           </div>
 
-          {/* Volunteer Info */}
+          {/* Informasi Volunteer */}
           <div>
-            <h2 className="font-semibold text-gray-700 mb-3">
-              Volunteer Information
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">
+              Informasi Volunteer
             </h2>
 
-            <div className="space-y-4 text-gray-700">
-              <div>
-                <p className="text-sm text-gray-500">Name</p>
+            <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+              <div className="p-4">
+                <p className="text-sm text-gray-500">Nama</p>
                 <p className="font-medium">{volunteer.name}</p>
               </div>
 
-              <div>
-                <p className="text-sm text-gray-500">Role</p>
-                <p className="font-medium">{volunteer.role}</p>
-              </div>
-
-              <div>
-                <p className="text-sm text-gray-500">Year</p>
-                <p className="font-medium">{volunteer.year}</p>
-              </div>
-
-              <div>
-                <p className="text-sm text-gray-500">Description</p>
+              <div className="p-4">
+                <p className="text-sm text-gray-500">Deskripsi</p>
                 <p className="leading-relaxed">
                   {volunteer.description || "-"}
                 </p>
@@ -157,8 +147,11 @@ export default function VolunteerDetail() {
         </div>
 
         {/* Footer */}
-        <div className="border-t p-4 text-center">
-          <Link to="/" className="text-blue-600 hover:underline text-sm">
+        <div className="border-t border-slate-100 p-5 text-center">
+          <Link
+            to="/"
+            className="text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
+          >
             ← Kembali Ke Halaman Utama
           </Link>
         </div>

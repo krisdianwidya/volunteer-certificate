@@ -28,7 +28,7 @@ const AdminEventsPage: React.FC = () => {
       .order('created_at', { ascending: false });
 
     if (error) {
-      toast.error('Failed to fetch events');
+      toast.error('Gagal mengambil data acara');
       return;
     }
 
@@ -38,7 +38,7 @@ const AdminEventsPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const toastId = toast.loading(editingEvent ? 'Updating event...' : 'Creating event...');
+    const toastId = toast.loading(editingEvent ? 'Memperbarui acara...' : 'Menambahkan acara...');
 
     try {
       if (editingEvent) {
@@ -48,14 +48,14 @@ const AdminEventsPage: React.FC = () => {
           .eq('id', editingEvent.id);
 
         if (error) throw error;
-        toast.success('Event updated successfully', { id: toastId });
+        toast.success('Acara berhasil diperbarui', { id: toastId });
       } else {
         const { error } = await supabase
           .from('events')
           .insert([formData]);
 
         if (error) throw error;
-        toast.success('Event created successfully', { id: toastId });
+        toast.success('Acara berhasil ditambahkan', { id: toastId });
       }
 
       setIsModalOpen(false);
@@ -63,14 +63,14 @@ const AdminEventsPage: React.FC = () => {
       setFormData({ name: '', date: '', location: '', description: '', image: '' });
       fetchEvents();
     } catch (error) {
-      toast.error('Failed to save event', { id: toastId });
+      toast.error('Gagal menyimpan acara', { id: toastId });
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this event?')) return;
+    if (!confirm('Apakah Anda yakin ingin menghapus acara ini?')) return;
 
-    const toastId = toast.loading('Deleting event...');
+    const toastId = toast.loading('Menghapus acara...');
 
     try {
       const { error } = await supabase
@@ -79,21 +79,21 @@ const AdminEventsPage: React.FC = () => {
         .eq('id', id);
 
       if (error) throw error;
-      toast.success('Event deleted successfully', { id: toastId });
+      toast.success('Acara berhasil dihapus', { id: toastId });
       fetchEvents();
     } catch (error) {
-      toast.error('Failed to delete event', { id: toastId });
+      toast.error('Gagal menghapus acara', { id: toastId });
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-10 md:px-6">
       <div className="flex justify-between items-center mb-8">
         <div className="flex items-center">
           <Link to="/admin/dashboard" className="mr-4 text-gray-600 hover:text-gray-800">
             <ArrowLeft size={24} />
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900">Manage Events</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Kelola Acara</h1>
         </div>
         <button
           onClick={() => {
@@ -101,28 +101,28 @@ const AdminEventsPage: React.FC = () => {
             setFormData({ name: '', date: '', location: '', description: '', image: '' });
             setIsModalOpen(true);
           }}
-          className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+          className="primary-button"
         >
           <Plus size={18} className="mr-2" />
-          Add Event
+          Tambah Acara
         </button>
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="surface-card overflow-hidden">
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Event
+                Acara
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Date
+                Tanggal
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Location
+                Lokasi
               </th>
               <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Actions
+                Tindakan
               </th>
             </tr>
           </thead>
@@ -171,58 +171,58 @@ const AdminEventsPage: React.FC = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-8 max-w-2xl w-full">
-            <h2 className="text-2xl font-bold mb-6">
-              {editingEvent ? 'Edit Event' : 'Add New Event'}
+          <div className="surface-card mx-4 max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 md:p-8">
+            <h2 className="mb-6 text-2xl font-bold tracking-tight text-slate-900">
+              {editingEvent ? 'Ubah Acara' : 'Tambah Acara Baru'}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Name</label>
+                <label className="block text-sm font-medium text-gray-700">Nama</label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="form-input"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Date</label>
+                <label className="block text-sm font-medium text-gray-700">Tanggal</label>
                 <input
                   type="text"
                   value={formData.date}
                   onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="form-input"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Location</label>
+                <label className="block text-sm font-medium text-gray-700">Lokasi</label>
                 <input
                   type="text"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="form-input"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Description</label>
+                <label className="block text-sm font-medium text-gray-700">Deskripsi</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="form-input"
                   rows={3}
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Image URL</label>
+                <label className="block text-sm font-medium text-gray-700">URL Gambar</label>
                 <input
                   type="url"
                   value={formData.image}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="form-input"
                   required
                 />
               </div>
@@ -230,15 +230,15 @@ const AdminEventsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+                  className="secondary-button"
                 >
-                  Cancel
+                  Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-md hover:bg-emerald-700"
+                  className="primary-button"
                 >
-                  {editingEvent ? 'Update' : 'Create'}
+                  {editingEvent ? 'Perbarui' : 'Simpan'}
                 </button>
               </div>
             </form>
